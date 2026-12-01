@@ -8,33 +8,6 @@ Configured a multi-tier VPC with public, private application, and private databa
 
 Used a bastion host for controlled SSH access to the private application server and configured security groups to allow database connectivity exclusively from the application tier.
 
-## Project Overview
-
-- **AWS Region:** `ap-south-1` (Mumbai)
-- **VPC CIDR:** `10.0.0.0/16`
-- **Availability Zones:** `ap-south-1a`, `ap-south-1b`
-- **Database Engine:** MySQL 8
-- **Database Name:** `cloudtask`
-- **Database Port:** `3306`
-- **Database Accessibility:** Private
-- **Deployment:** Multi-AZ
-
-## Architecture
-
-![Private RDS Networking Architecture](architecture/architecture-diagram.png)
-
-**Network Flow:**
-
-Internet → Internet Gateway → Public Subnet → Bastion Host → Private Application EC2 → Private RDS MySQL
-
-**Security Flow:**
-
-- Public and private network tiers are separated using VPC subnets.
-- Bastion host provides controlled SSH access to the private application server.
-- Application EC2 connects to RDS through private networking.
-- RDS security group allows MySQL traffic only from the application security group.
-- RDS public accessibility is disabled.
-
 ## Project Screenshots
 
 <details>
@@ -206,6 +179,33 @@ Installed the Python MySQL connector and tested application-level connectivity w
 Verified that the application environment can establish a connection to the RDS database through private networking.
 
 </details>
+
+## Project Overview
+
+- **AWS Region:** `ap-south-1` (Mumbai)
+- **VPC CIDR:** `10.0.0.0/16`
+- **Availability Zones:** `ap-south-1a`, `ap-south-1b`
+- **Database Engine:** MySQL 8
+- **Database Name:** `cloudtask`
+- **Database Port:** `3306`
+- **Database Accessibility:** Private
+- **Deployment:** Multi-AZ
+
+## Architecture
+
+![Private RDS Networking Architecture](architecture/architecture-diagram.png)
+
+**Network Flow:**
+
+Internet → Internet Gateway → Public Subnet → Bastion Host → Private Application EC2 → Private RDS MySQL
+
+**Security Flow:**
+
+- Public and private network tiers are separated using VPC subnets.
+- Bastion host provides controlled SSH access to the private application server.
+- Application EC2 connects to RDS through private networking.
+- RDS security group allows MySQL traffic only from the application security group.
+- RDS public accessibility is disabled.
 
 ## What I Built
 
